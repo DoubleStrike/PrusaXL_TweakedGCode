@@ -1,4 +1,5 @@
 ;PrusaXL_TweakedGCode
+; Tweaked_Octoprint.gcode
 ;
 ;Copyright (C) 2026  DoubleStrike Consulting, LLC
 ;
@@ -20,7 +21,7 @@ M17 ; enable steppers
 M862.3 P "XL" ; printer model check
 M862.5 P2 ; g-code level check
 M862.6 P"Input shaper" ; FW feature check
-M115 U6.2.6+8948
+M115 U8.0.1+17071
 G90 ; use absolute coordinates
 M83 ; extruder relative mode
 ; set print area
@@ -153,8 +154,8 @@ T0 S1 L0 D0; pick the tool
 G92 E0 ; reset extruder position
 
 G0 X30 Y-7 Z10 F{(travel_speed * 60)} ; move close to the sheet's edge
-G0 E{if is_nil(filament_multitool_ramming[0])}10{else}30{endif} X40 Z0.2 F{if is_nil(filament_multitool_ramming[0])}500{else}170{endif} ; purge while moving towards the sheet
-G0 X70 E9 F800 ; continue purging and wipe the nozzle
+G0 E{if filament_multitool_ramming[0]}30{else}10{endif} X40 Z0.2 F{if filament_multitool_ramming[0]}170{elsif (filament_type[0]=~/.*(FLEX|TPU|TPE).*/)}85{else}500{endif} ; purge while moving towards the sheet
+G0 X70 E9 F{if filament_multitool_ramming[0]}800{elsif (filament_type[0]=~/.*(FLEX|TPU|TPE).*/)}210{else}800{endif} ; continue purging and wipe the nozzle
 G0 X73 Z0.05 F8000 ; wipe, move close to the bed
 G0 X76 Z0.2 F8000 ; wipe, move quickly away from the bed
 G1 E{-retract_length_toolchange[0]} F2400 ; retract
@@ -174,8 +175,8 @@ T1 S1 L0 D0; pick the tool
 G92 E0 ; reset extruder position
 
 G0 X150 Y-7 Z10 F{(travel_speed * 60)} ; move close to the sheet's edge
-G0 E{if is_nil(filament_multitool_ramming[1])}10{else}30{endif} X140 Z0.2 F{if is_nil(filament_multitool_ramming[1])}500{else}170{endif} ; purge while moving towards the sheet
-G0 X110 E9 F800 ; continue purging and wipe the nozzle
+G0 E{if filament_multitool_ramming[1]}30{else}10{endif} X140 Z0.2 F{if filament_multitool_ramming[1]}170{elsif (filament_type[1]=~/.*(FLEX|TPU|TPE).*/)}85{else}500{endif} ; purge while moving towards the sheet
+G0 X110 E9 F{if filament_multitool_ramming[1]}800{elsif (filament_type[1]=~/.*(FLEX|TPU|TPE).*/)}210{else}800{endif} ; continue purging and wipe the nozzle
 G0 X107 Z0.05 F8000 ; wipe, move close to the bed
 G0 X104 Z0.2 F8000 ; wipe, move quickly away from the bed
 G1 E{-retract_length_toolchange[1]} F2400 ; retract
@@ -195,8 +196,8 @@ T2 S1 L0 D0; pick the tool
 G92 E0 ; reset extruder position
 
 G0 X210 Y-7 Z10 F{(travel_speed * 60)} ; move close to the sheet's edge
-G0 E{if is_nil(filament_multitool_ramming[2])}10{else}30{endif} X220 Z0.2 F{if is_nil(filament_multitool_ramming[2])}500{else}170{endif} ; purge while moving towards the sheet
-G0 X250 E9 F800 ; continue purging and wipe the nozzle
+G0 E{if filament_multitool_ramming[2]}30{else}10{endif} X220 Z0.2 F{if filament_multitool_ramming[2]}170{elsif (filament_type[2]=~/.*(FLEX|TPU|TPE).*/)}85{else}500{endif} ; purge while moving towards the sheet
+G0 X250 E9 F{if filament_multitool_ramming[2]}800{elsif (filament_type[2]=~/.*(FLEX|TPU|TPE).*/)}210{else}800{endif} ; continue purging and wipe the nozzle
 G0 X253 Z0.05 F8000 ; wipe, move close to the bed
 G0 X256 Z0.2 F8000 ; wipe, move quickly away from the bed
 G1 E{-retract_length_toolchange[2]} F2400 ; retract
@@ -216,8 +217,8 @@ T3 S1 L0 D0; pick the tool
 G92 E0 ; reset extruder position
 
 G0 X330 Y-7 Z10 F{(travel_speed * 60)} ; move close to the sheet's edge
-G0 E{if is_nil(filament_multitool_ramming[3])}10{else}30{endif} X320 Z0.2 F{if is_nil(filament_multitool_ramming[3])}500{else}170{endif} ; purge while moving towards the sheet
-G0 X290 E9 F800 ; continue purging and wipe the nozzle
+G0 E{if filament_multitool_ramming[3]}30{else}10{endif} X320 Z0.2 F{if filament_multitool_ramming[3]}170{elsif (filament_type[3]=~/.*(FLEX|TPU|TPE).*/)}85{else}500{endif} ; purge while moving towards the sheet
+G0 X290 E9 F{if filament_multitool_ramming[3]}800{elsif (filament_type[3]=~/.*(FLEX|TPU|TPE).*/)}210{else}800{endif} ; continue purging and wipe the nozzle
 G0 X287 Z0.05 F8000 ; wipe, move close to the bed
 G0 X284 Z0.2 F8000 ; wipe, move quickly away from the bed
 G1 E{-retract_length_toolchange[3]} F2400 ; retract
@@ -237,8 +238,8 @@ T4 S1 L0 D0; pick the tool
 G92 E0 ; reset extruder position
 
 G0 X330 Y-4.5 Z10 F{(travel_speed * 60)} ; move close to the sheet's edge
-G0 E{if is_nil(filament_multitool_ramming[4])}10{else}30{endif} X320 Z0.2 F{if is_nil(filament_multitool_ramming[4])}500{else}170{endif} ; purge while moving towards the sheet
-G0 X290 E9 F800 ; continue purging and wipe the nozzle
+G0 E{if filament_multitool_ramming[4]}30{else}10{endif} X320 Z0.2 F{if filament_multitool_ramming[4]}170{elsif (filament_type[4]=~/.*(FLEX|TPU|TPE).*/)}85{else}500{endif} ; purge while moving towards the sheet
+G0 X290 E9 F{if filament_multitool_ramming[4]}800{elsif (filament_type[4]=~/.*(FLEX|TPU|TPE).*/)}210{else}800{endif} ; continue purging and wipe the nozzle
 G0 X287 Z0.05 F8000 ; wipe, move close to the bed
 G0 X284 Z0.2 F8000 ; wipe, move quickly away from the bed
 G1 E{-retract_length_toolchange[4]} F2400 ; retract
@@ -257,13 +258,13 @@ T{initial_tool} S1 L0 D0; pick the tool
 G92 E0 ; reset extruder position
 
 G0 X{(initial_tool == 0 ? 30 : (initial_tool == 1 ? 150 : (initial_tool == 2 ? 210 : 330)))} Y{(initial_tool < 4 ? -7 : -4.5)} Z10 F{(travel_speed * 60)} ; move close to the sheet's edge
-G0 E{if is_nil(filament_multitool_ramming[initial_tool])}10{else}30{endif} X{(initial_tool == 0 ? 30 : (initial_tool == 1 ? 150 : (initial_tool == 2 ? 210 : 330))) + ((initial_tool == 0 or initial_tool == 2 ? 1 : -1) * 10)} Z0.2 F{if is_nil(filament_multitool_ramming[initial_tool])}500{else}170{endif} ; purge while moving towards the sheet
-G0 X{(initial_tool == 0 ? 30 : (initial_tool == 1 ? 150 : (initial_tool == 2 ? 210 : 330))) + ((initial_tool == 0 or initial_tool == 2 ? 1 : -1) * 40)} E9 F800 ; continue purging and wipe the nozzle
+G0 E{if filament_multitool_ramming[initial_tool]}30{else}10{endif} X{(initial_tool == 0 ? 30 : (initial_tool == 1 ? 150 : (initial_tool == 2 ? 210 : 330))) + ((initial_tool == 0 or initial_tool == 2 ? 1 : -1) * 10)} Z0.2 F{if filament_multitool_ramming[initial_tool]}170{elsif (filament_type[initial_tool]=~/.*(FLEX|TPU|TPE).*/)}85{else}500{endif} ; purge while moving towards the sheet
+G0 X{(initial_tool == 0 ? 30 : (initial_tool == 1 ? 150 : (initial_tool == 2 ? 210 : 330))) + ((initial_tool == 0 or initial_tool == 2 ? 1 : -1) * 40)} E9 F{if filament_multitool_ramming[initial_tool]}800{elsif (filament_type[initial_tool]=~/.*(FLEX|TPU|TPE).*/)}210{else}800{endif} ; continue purging and wipe the nozzle
 G0 X{(initial_tool == 0 ? 30 : (initial_tool == 1 ? 150 : (initial_tool == 2 ? 210 : 330))) + ((initial_tool == 0 or initial_tool == 2 ? 1 : -1) * 40) + ((initial_tool == 0 or initial_tool == 2 ? 1 : -1) * 3)} Z{0.05} F{8000} ; wipe, move close to the bed
 G0 X{(initial_tool == 0 ? 30 : (initial_tool == 1 ? 150 : (initial_tool == 2 ? 210 : 330))) + ((initial_tool == 0 or initial_tool == 2 ? 1 : -1) * 40) + ((initial_tool == 0 or initial_tool == 2 ? 1 : -1) * 3 * 2)} Z0.2 F{8000} ; wipe, move quickly away from the bed
 G1 E-{retract_length[initial_tool]} F2400 ; retract
 {e_retracted[initial_tool] = retract_length[initial_tool]}
 
 ; (STUCK_FILAMENT_ERRORS) If stuck detection was disabled, uncomment the next line also
-;M591 R ; restore stuck detection
+M591 R ; restore stuck detection
 G92 E0 ; reset extruder position
